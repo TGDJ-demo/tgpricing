@@ -84,7 +84,7 @@ export function PdfPreviewModal({ quote, type, onClose }: PdfPreviewModalProps) 
             <FileText className="h-5 w-5 shrink-0 text-indigo-700" />
             <div className="min-w-0">
               <h2 className="truncate text-sm font-bold text-slate-900">{title} PDF preview</h2>
-              <p className="text-[11px] text-slate-500">A polished document, ready to share. Use Word for further editing.</p>
+              <p className="text-[11px] text-slate-500">A4 document with editable customer and address fields.</p>
             </div>
           </div>
           <div className="flex flex-wrap items-center gap-2">

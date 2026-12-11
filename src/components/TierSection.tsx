@@ -39,6 +39,7 @@ function tierSubtotal(tier: TierRowData): number {
 
 export const TierSection: React.FC<TierSectionProps> = ({ plans, onChangePlans, currencySymbol, currencyCode, activePlanId, onActivePlanChange }) => {
   const [expandedTierId, setExpandedTierId] = useState('');
+  const [newOptionType, setNewOptionType] = useState('Custom');
   const allItems = plans.flatMap((plan) => plan.tiers.flatMap((tier) => tier.premiumItems || []));
   const allSelected = allItems.length > 0 && allItems.every((item) => item.selected);
 
@@ -98,12 +99,12 @@ export const TierSection: React.FC<TierSectionProps> = ({ plans, onChangePlans, 
     const tierId = `${planId}-tier-1`;
     const plan: PlanColumn = {
       id: planId,
-      title: `Custom deployment ${plans.length + 1}`,
-      badge: 'Dedicated',
+      title: `${newOptionType} ${plans.filter(p => p.title.startsWith(newOptionType)).length + 1}`,
+      badge: newOptionType,
       iconName: 'Server',
       selectedTierId: tierId,
       tiers: [{
-        id: tierId, prefix: 'Custom', label: 'Tier 1', deviceCost: 3000, deviceQty: 0,
+        id: tierId, prefix: newOptionType, label: 'Tier 1', deviceCost: 3000, deviceQty: 0,
         customerDeviceQty: 0, customerDeviceCost: 1000, browserCost: 1500, browserQty: 0,
         premiumItems: defaultPremiumItems(tierId), note: '',
       }],
@@ -120,6 +121,7 @@ export const TierSection: React.FC<TierSectionProps> = ({ plans, onChangePlans, 
           <p className="mt-1 max-w-2xl text-sm leading-5 text-slate-600">Configure annual platform licenses and premium features by tier.</p>
         </div>
       <div className="flex flex-wrap items-center gap-2">
+          <select aria-label="New deployment option type" value={newOptionType} onChange={event => setNewOptionType(event.target.value)} className="cpq-input h-10 w-32">{['Hosted','On-prem','Hybrid','Custom'].map(type => <option key={type}>{type}</option>)}</select>
           <button type="button" onClick={addPlan} className="cpq-secondary-button inline-flex items-center gap-2">
             <Plus className="h-4 w-4" /> Add option
           </button>

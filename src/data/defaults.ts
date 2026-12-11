@@ -22,17 +22,17 @@ export const DEFAULT_WATERMARK: WatermarkSettings = {
 };
 
 export const DEFAULT_CUSTOMER: QuoteCustomerInfo = {
-  quoteNumber: 'TG-2026-8041',
-  customerName: 'Acme Enterprises Inc.',
-  customerEmail: 'procurement@acme.com',
-  customerOrganization: 'Acme Enterprises Inc.',
+  quoteNumber: '',
+  customerName: '',
+  customerEmail: '',
+  customerOrganization: '',
   companyName: 'TestGrid Labs Inc.',
-  preparedBy: 'Damanjeet Singh',
-  preparedByTitle: 'Senior Enterprise Solutions Architect',
-  preparedByEmail: 'damanjeet@testgrid.io',
+  preparedBy: '',
+  preparedByTitle: '',
+  preparedByEmail: '',
   date: new Date().toISOString().split('T')[0],
-  validityDays: '30 days',
-  paymentTerms: 'Net 30 Days',
+  validityDays: '',
+  paymentTerms: '',
   currency: 'USD',
 };
 
@@ -40,7 +40,7 @@ export const DEFAULT_CREATOR_INFO: CreatorContactInfo = {
   authorName: 'TestGrid Solutions Engineering',
   authorRole: 'Enterprise Architecture & Advisory',
   authorEmail: 'sales@testgrid.io',
-  authorPhone: '+1 (800) 555-8378',
+  authorPhone: '',
   companyWebsite: 'https://testgrid.io',
   supportEmail: 'support@testgrid.io',
 };
@@ -53,14 +53,14 @@ export function defaultPremiumItems(deploymentId: string): AddonItem[] {
     { id: `${deploymentId}-visual-api`, label: 'Visual testing + API automation', iconName: 'Eye', cost: 2500, selected: false, category: 'Annual package', qty: 0, unlimitedAnnualPrice: 0, discountable: true },
     { id: `${deploymentId}-pos-kiosk`, label: 'POS / KIOSK devices & scanners', iconName: 'ScanBarcode', cost: 0, selected: false, category: 'Annual per unit · set rate', qty: 0, unlimitedAnnualPrice: 0, discountable: true },
     { id: `${deploymentId}-load-vus`, label: 'Load testing virtual users', iconName: 'TrendingUp', cost: 0, selected: false, category: 'Annual per virtual user · set rate', qty: 0, unlimitedAnnualPrice: 0, discountable: true },
-    { id: `${deploymentId}-tokens`, label: 'AI token usage', iconName: 'Bot', cost: 0, selected: true, category: 'Unlimited included', qty: 'Unlimited', unlimitedAnnualPrice: 0, discountable: false },
+    { id: `${deploymentId}-tokens`, label: 'AI token usage', iconName: 'Bot', cost: 0, selected: false, category: 'Unlimited included', qty: 'Unlimited', unlimitedAnnualPrice: 0, discountable: false },
   ];
 }
 
 export const DEFAULT_PLANS: PlanColumn[] = [
   {
     id: 'hostedPlanBox',
-    title: 'Private Cloud',
+    title: 'Hosted',
     badge: 'Private cloud',
     iconName: 'Cloud',
     selectedTierId: 'tier-hosted-1',
@@ -127,6 +127,7 @@ export const DEFAULT_PLANS: PlanColumn[] = [
       },
     ],
   },
+  { id: 'customPlanBox', title: 'Custom', badge: 'Custom', iconName: 'Server', selectedTierId: 'tier-custom-1', tiers: [{ id: 'tier-custom-1', prefix: 'Custom', label: 'Tier 1 (Custom)', deviceCost: 0, deviceQty: 0, customerDeviceQty: 0, browserCost: 0, browserQty: 0, premiumItems: defaultPremiumItems('custom-tier-1'), note: '' }] },
 ];
 
 export const DEFAULT_ADDONS: AddonItem[] = [
@@ -137,7 +138,7 @@ export const DEFAULT_ADDONS: AddonItem[] = [
     cost: 3000,
     selected: false,
     category: 'AI Automation',
-    qty: 1,
+    qty: 0,
     discountable: true,
   },
   {
@@ -147,7 +148,7 @@ export const DEFAULT_ADDONS: AddonItem[] = [
     cost: 1000,
     selected: false,
     category: 'Test Execution',
-    qty: 1,
+    qty: 0,
     discountable: true,
   },
   {
@@ -157,7 +158,7 @@ export const DEFAULT_ADDONS: AddonItem[] = [
     cost: 2500,
     selected: false,
     category: 'Quality Suite',
-    qty: 1,
+    qty: 0,
     discountable: true,
   },
   {
@@ -167,7 +168,7 @@ export const DEFAULT_ADDONS: AddonItem[] = [
     cost: 4000,
     selected: false,
     category: 'Performance',
-    qty: 1,
+    qty: 0,
     discountable: true,
   },
   {
@@ -177,7 +178,7 @@ export const DEFAULT_ADDONS: AddonItem[] = [
     cost: 1000,
     selected: false,
     category: 'Compliance',
-    qty: 1,
+    qty: 0,
     discountable: true,
   },
   {
@@ -187,21 +188,12 @@ export const DEFAULT_ADDONS: AddonItem[] = [
     cost: 0,
     selected: false,
     category: 'Annual per unit · set rate',
-    qty: 1,
+    qty: 0,
     discountable: true,
   },
 ];
 
-export const DEFAULT_SERVICES: CustomServiceItem[] = [
-  {
-    id: 'service-implementation',
-    description: 'Enterprise Onboarding & CI/CD Pipeline Integration',
-    cost: 2500,
-    qty: 1,
-    billingType: 'one-time',
-    discountable: true,
-  },
-];
+export const DEFAULT_SERVICES: CustomServiceItem[] = [];
 
 export const DEFAULT_DISCOUNT: DiscountSettings = {
   rate: 0,
@@ -242,7 +234,7 @@ export const INITIAL_QUOTE_STATE: QuoteData = {
   salesOrder: {
     id: 'order-default-1',
     sourceQuoteId: 'quote-default-1',
-    orderNumber: 'TG-SO-2026-8041',
+    orderNumber: '',
     deploymentPlanId: 'hostedPlanBox',
     deploymentTierId: 'tier-hosted-1',
     orderDate: new Date().toISOString().split('T')[0],

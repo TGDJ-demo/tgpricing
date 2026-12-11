@@ -156,17 +156,16 @@ function normalizeQuote(quote: QuoteData): QuoteData {
 }
 
 export default function App() {
-  const [quote, setQuote] = useState<QuoteData>(() => {
-    try {
-      const active = localStorage.getItem('testgrid_active_quote');
-      if (active) {
-        return normalizeQuote(JSON.parse(active) as QuoteData);
-      }
-    } catch {
-      // ignore
-    }
-    return INITIAL_QUOTE_STATE;
-  });
+  const [quote, setQuote] = useState<QuoteData>(() => ({
+    ...INITIAL_QUOTE_STATE,
+    id: `quote-${Date.now()}`,
+    createdAt: new Date().toISOString(),
+    updatedAt: new Date().toISOString(),
+    plans: structuredClone(INITIAL_QUOTE_STATE.plans),
+    addons: structuredClone(INITIAL_QUOTE_STATE.addons),
+    customServices: [],
+    customerInfo: { ...INITIAL_QUOTE_STATE.customerInfo, date: new Date().toISOString().slice(0, 10) },
+  }));
 
   const [isWatermarkModalOpen, setIsWatermarkModalOpen] = useState(false);
   const [isHistoryModalOpen, setIsHistoryModalOpen] = useState(false);
